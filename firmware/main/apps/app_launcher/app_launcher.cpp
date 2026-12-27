@@ -4,6 +4,9 @@
  * SPDX-License-Identifier: MIT
  */
 #include "app_launcher.h"
+#include <apps/app_codex/app_codex.h>
+#include <apps/app_codex/usb_link.h>
+#include <cstring>
 #include <hal/hal.h>
 #include <hal/hal_toggles.h>
 #include <mooncake.h>
@@ -50,6 +53,15 @@ void AppLauncher::onLauncherRunning()
             create_launcher_view();
         }
     } else {
+        const char* request = codex::receive_usb(GetHAL().millis(), "OPEN");
+        if (request && strcmp(request, "OPEN") == 0) {
+            for (const auto& app : getAppProps()) {
+                if (app.info.name == AppCodex::launcherName) {
+                    openApp(app.appID);
+                    return;
+                }
+            }
+        }
         _view->update();
         screensaver_update();
     }
@@ -59,6 +71,7 @@ void AppLauncher::onLauncherRunning()
 
 void AppLauncher::onLauncherClose()
 {
+    codex::stop_usb();
     mclog::tagInfo(getAppInfo().name, "on close");
 
     LvglLockGuard lock;
@@ -92,7 +105,12 @@ void AppLauncher::create_launcher_view()
     std::vector<mooncake::AppProps_t> filtered_props;
     for (const auto& props : app_props) {
         if (hal_toggles::is_app_enabled(props.appID, states)) {
-            filtered_props.push_back(props);
+            // Keep registration IDs and warm reboot targets stable. Only change display order.
+            if (props.info.name == AppCodex::launcherName) {
+                filtered_props.insert(filtered_props.begin(), props);
+            } else {
+                filtered_props.push_back(props);
+            }
         }
     }
     _view->init(filtered_props, restore_app_id);

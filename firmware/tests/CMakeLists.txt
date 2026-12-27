@@ -21,3 +21,8 @@ add_executable(reply_audio_metrics_test reply_audio_metrics_test.cpp)
 target_include_directories(reply_audio_metrics_test PRIVATE ../main)
 target_compile_features(reply_audio_metrics_test PRIVATE cxx_std_17)
 add_test(NAME reply_audio_metrics_test COMMAND $<TARGET_FILE:reply_audio_metrics_test>)
+
+add_executable(codex_reactions_test codex_reactions_test.cpp)
+target_include_directories(codex_reactions_test PRIVATE ../main)
+target_compile_features(codex_reactions_test PRIVATE cxx_std_17)
+add_test(NAME codex_reactions_test COMMAND $<TARGET_FILE:codex_reactions_test>)

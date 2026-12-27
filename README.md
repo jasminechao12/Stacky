@@ -1,4 +1,49 @@
-# StackChan Open-Source
+# Stacky Codex Agent Monitor
+
+**v1.0.0** · Follow local Codex CLI sessions on an M5Stack StackChan K151 (CoreS3) from your Mac.
+
+![Stacky shows five recent sessions, scrolls, glances for input and nods when a turn finishes](docs/stacky-demo.gif)
+
+*16-second simulation using the firmware UI, sample sessions and illustrated head movements.*
+
+Stacky shows five sessions at a time, most recently updated first. Drag to browse the
+rest. Each green bar means one session is working. The default list follows the 15
+most recent non-archived threads. Codex CLI doesn't reliably report which tabs are open.
+
+- **Needs you** triggers a sideways glance and a question mark. Reply on your Mac.
+- **Done** triggers a nod and two avatar hops. A turn has ended, even if the larger task continues.
+- **Quiet** means a working session has gone 15 minutes without a log update.
+
+## Get started
+
+1. **Check your Mac.** From the repository root, run `python3 tools/codex_watch/watch.py --list`
+   to preview your saved sessions privately. You can use Codex CLI without the Codex desktop app.
+2. **Prepare the robot.** Follow the [build, backup and installation guide](tools/codex_watch/README.md#connect-stackchan).
+   This unofficial firmware replaces the current image. If you already flashed Stacky, skip this step.
+3. **Start the Mac helper.** Leave USB connected. From the repository root or the extracted
+   `Stacky-K151` folder, run the following once on the Mac that hosts your sessions.
+
+   ```sh
+   python3 tools/codex_watch/install_mac.py
+   ```
+
+The helper starts at login and opens **Codex Monitor** from the launcher when connected.
+You can also select the Codex icon manually. The monitor screen says **Stacky**.
+USB monitoring needs a data cable and an awake Mac. No Wi-Fi, microSD card or API key is required.
+
+[Setup and troubleshooting](tools/codex_watch/README.md) · [Pin sessions](tools/codex_watch/README.md#selection) · [Enable permission alerts](tools/codex_watch/README.md#optional-cli-permission-prompts) · [Use Wi-Fi](tools/codex_watch/README.md#wi-fi-fallback)
+
+The Mac helper reads local Codex records and sends titles and status information to the
+robot. Titles can contain prompt text. Use trusted devices and networks. The monitor
+cannot approve requests or issue commands to Codex.
+
+This community project uses the [Codex app icon](https://images.ctfassets.net/kftzwdyauwt9/YgXvGzKvVcDvpJGOFyroe/777616dd860276400c9c955688dce373/codex-app.png.png)
+from [OpenAI](https://openai.com/codex/) to identify the integration. It is independent of OpenAI and M5Stack.
+
+<details>
+<summary>Upstream StackChan hardware, resources and credits</summary>
+
+## StackChan Open-Source
 
 <img src="https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/1205/K151_stack_chan_main_pictures_01.webp" width="60%">
 
@@ -30,3 +75,5 @@ Thank you to the contributors of the StackChan community, especially:
 | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
 | [@stack_chan](https://x.com/stack_chan)                                          | [@mongonta555](https://x.com/mongonta555)                                   |
 | Shinya Ishikawa                                                                  | Takao Akaki                                                                 |
+
+</details>

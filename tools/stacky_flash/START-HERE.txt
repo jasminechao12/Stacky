@@ -1,0 +1,55 @@
+Stacky Codex Agent Monitor v1.0.0
+Unofficial firmware for M5Stack StackChan K151 with CoreS3, ESP32-S3 and 16 MB flash.
+Do not use this on a Core2, a different StackChan kit or another ESP32-S3.
+Software-tested in the cloud. No hardware test on your unit.
+
+Before you start
+----------------
+Use a Mac with Python 3.10 or newer from python.org, an internet connection for
+Python packages, and a USB data cable. No ESP-IDF or local firmware build needed.
+Use stable power, keep the head clear, and never unplug during a write.
+This replaces the running firmware. Public builds have limited StackChan World
+integration. Your old settings may not be compatible. Do not proceed if you
+need factory behavior and have no recovery option.
+
+1. Extract the ZIP. Close serial monitors and stop any running Stacky USB helper.
+   If the previous login helper is running, use this command in Terminal:
+   launchctl bootout "gui/$(id -u)/local.stacky.codex-watch"
+2. Connect only the K151 to the Mac via the CoreS3 data port. Allow the accessory.
+   Open Terminal, type cd followed by a space, drag the extracted Stacky-K151
+   folder into Terminal and press Return. Run:
+   bash flash-mac.sh
+
+   The helper verifies file checksums, installs esptool in an isolated environment,
+   checks the chip and size, and refuses protected devices. It cannot identify the
+   specific robot model for you. It saves and verifies a private full-flash backup
+   under ~/Library/Application Support/StackyFlasher/Backups/. Keep it private.
+   It can contain Wi-Fi credentials and other device data. Nothing is uploaded.
+
+3. Check the backup path. Type FLASH only if your device is the correct model.
+   The helper writes the separate images at ESP-IDF's offsets. Do not erase
+   the device first. Wait for "Flash verified" and the restart. If a write
+   fails, keep your original backup and do not rely on a later backup.
+4. Install the Mac helper once for USB session updates.
+   If setup appears, tap Skip for USB use. Leave Stacky at the
+   launcher. In the same Terminal window on the Mac where you run Codex CLI, run:
+   python3 tools/codex_watch/install_mac.py
+
+   Already installed the helper? After flashing, restart it with the same command.
+   The login helper opens Codex Monitor when connected. If needed,
+   select Codex Monitor manually. For optional approval alerts and Wi-Fi setup, see
+   tools/codex_watch/README.md. Basic session monitoring requires saved local
+   CLI sessions. Stop the login helper before future firmware operations.
+
+Troubleshooting
+---------------
+If discovery fails, try another data cable and close other serial tools.
+To enter download mode, hold the CoreS3 reset button until the LED turns
+green, then release and retry. If cancelled while in download mode, press
+reset once. For backup only use: bash flash-mac.sh --backup-only
+
+To restore your own full backup on the SAME unit, keep backup.json next to
+backup.bin. Run the following, replacing the example with the original file:
+bash flash-mac.sh --restore "/path/to/your/original/backup.bin"
+Check the selected backup, then type RESTORE. This replaces the full 16 MB.
+Never use another device's backup. This does not restore eFuses.

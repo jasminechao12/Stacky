@@ -315,6 +315,7 @@ idf_component_register(SRCS ${SOURCES}
                         esp_driver_tsens
                         esp_driver_gpio
                         esp_driver_uart
+                        esp_driver_usb_serial_jtag
                         esp_driver_spi
                         esp_driver_i2c
                         esp_driver_i2s
@@ -457,6 +458,7 @@ function(build_default_assets_bin)
         DEPENDS
             ${SDKCONFIG}
             ${XIAOZHI_MAIN_DIR}/../scripts/build_default_assets.py
+            ${DEFAULT_ASSETS_EXTRA_FILES}/icon_codex.bin
         COMMENT "Building default assets.bin based on configuration"
         VERBATIM
     )
